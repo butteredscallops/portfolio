@@ -32,7 +32,7 @@ export const portfolio = {
     email: 'zapantatherdiegenesis@gmail.com',
     availability: 'Available for collaborations & opportunities',
     socials: {
-      github: 'https://github.com/therdiezapanta',
+      github: 'https://github.com/butteredscallops',
       linkedin: 'https://linkedin.com/in/therdiezapanta',
     },
   },
@@ -82,7 +82,7 @@ export const portfolio = {
       description:
         'A lightweight hybrid semantic search engine in Rust with Python bindings for local embedding indexing and low-latency retrieval.',
       tags: ['Rust', 'Python', 'AI / Search'],
-      githubUrl: 'https://github.com/therdiezapanta/vectorforge',
+      githubUrl: 'https://github.com/butteredscallops/vectorforge',
       demoUrl: 'https://vectorforge.demo.dev',
     },
     {
@@ -93,7 +93,7 @@ export const portfolio = {
       description:
         'Minimalist evaluation and tracing toolkit for multi-step LLM workflows, tracking latency, token budgets, and prompt regressions.',
       tags: ['Python', 'Node.js', 'HTML/JS'],
-      githubUrl: 'https://github.com/therdiezapanta/agenttrace',
+      githubUrl: 'https://github.com/butteredscallops/agenttrace',
       demoUrl: 'https://agenttrace.demo.dev',
     },
     {
@@ -104,7 +104,7 @@ export const portfolio = {
       description:
         'Concurrent log-structured key-value storage engine built in Java with write-ahead logging, compaction, and crash recovery.',
       tags: ['Java', 'Systems', 'Git'],
-      githubUrl: 'https://github.com/therdiezapanta/chronicle-kv',
+      githubUrl: 'https://github.com/butteredscallops/chronicle-kv',
       demoUrl: 'https://chronicle-kv.demo.dev',
     },
     {
@@ -115,7 +115,7 @@ export const portfolio = {
       description:
         'Event-driven inference gateway in Node.js that streams batched AI completions with adaptive rate limiting and circuit breaking.',
       tags: ['Node.js', 'Python', 'HTML/JS'],
-      githubUrl: 'https://github.com/therdiezapanta/pulseflow-gateway',
+      githubUrl: 'https://github.com/butteredscallops/pulseflow-gateway',
       demoUrl: 'https://pulseflow.demo.dev',
     },
   ],
