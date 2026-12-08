@@ -1,0 +1,165 @@
+/**
+ * Centralized portfolio configuration for Therdie Genesis Zapanta.
+ * Edit personal details, bio, tech stack, social links, avatar paths,
+ * projects, and achievements here without touching any component code.
+ *
+ * Tip: Once deployed to GitHub Pages, editing this file (even directly on
+ * github.com) and committing to `main` automatically rebuilds and updates your live site.
+ */
+
+const BASE = import.meta.env.BASE_URL || './';
+
+export const AVATAR_DIRECTIONS = [
+  'center',
+  'up',
+  'up-right',
+  'right',
+  'down-right',
+  'down',
+  'down-left',
+  'left',
+  'up-left',
+];
+
+export const portfolio = {
+  profile: {
+    name: 'Therdie Genesis Zapanta',
+    shortName: 'Therdie Zapanta',
+    initials: 'TGZ',
+    headline: 'AI Engineer & Software Developer',
+    eyebrow: 'Computer Science · AI & Systems',
+    bio: 'Computer science developer focused on building reliable AI systems and high-performance software. I work across Python, Rust, Java, and Node.js to turn research ideas into crisp, production-ready tools.',
+    email: 'zapantatherdiegenesis@gmail.com',
+    availability: 'Available for collaborations & opportunities',
+    socials: {
+      github: 'https://github.com/therdiezapanta',
+      linkedin: 'https://linkedin.com/in/therdiezapanta',
+    },
+  },
+
+  avatar: {
+    alt: 'Portrait of Therdie Genesis Zapanta',
+    images: {
+      center: `${BASE}avatar/center.jpg`,
+      up: `${BASE}avatar/up.jpg`,
+      down: `${BASE}avatar/down.jpg`,
+      left: `${BASE}avatar/left.jpg`,
+      right: `${BASE}avatar/right.jpg`,
+      'up-left': `${BASE}avatar/up-left.jpg`,
+      'up-right': `${BASE}avatar/up-right.jpg`,
+      'down-left': `${BASE}avatar/down-left.jpg`,
+      'down-right': `${BASE}avatar/down-right.jpg`,
+    },
+  },
+
+  about: {
+    heading: 'Engineering intelligent systems with clarity and precision.',
+    paragraphs: [
+      'Grounded in computer science fundamentals, I focus on the intersection of applied AI engineering and systems-oriented software development. From designing retrieval pipelines and inference tooling to writing clean backend services, I care deeply about correctness, latency, and maintainability.',
+      'Whether prototyping models in Python, squeezing out deterministic performance in Rust, structuring resilient services in Java, or shipping full-stack interfaces with Node.js, I aim for software that feels effortless to read, run, and extend.',
+    ],
+    focusAreas: [
+      { label: 'Focus', value: 'AI Engineering & Applied ML' },
+      { label: 'Core Craft', value: 'Systems & Backend Development' },
+      { label: 'Background', value: 'Computer Science' },
+    ],
+    techStack: [
+      { name: 'Python', role: 'AI / Scripting' },
+      { name: 'Rust', role: 'Systems' },
+      { name: 'Java', role: 'Backend' },
+      { name: 'Node.js', role: 'Runtime / APIs' },
+      { name: 'Git', role: 'Version Control' },
+      { name: 'HTML/JS', role: 'Web' },
+    ],
+  },
+
+  projects: [
+    {
+      id: 'vectorforge',
+      index: '01',
+      year: '2026',
+      title: 'VectorForge',
+      description:
+        'A lightweight hybrid semantic search engine in Rust with Python bindings for local embedding indexing and low-latency retrieval.',
+      tags: ['Rust', 'Python', 'AI / Search'],
+      githubUrl: 'https://github.com/therdiezapanta/vectorforge',
+      demoUrl: 'https://vectorforge.demo.dev',
+    },
+    {
+      id: 'agenttrace',
+      index: '02',
+      year: '2026',
+      title: 'AgentTrace',
+      description:
+        'Minimalist evaluation and tracing toolkit for multi-step LLM workflows, tracking latency, token budgets, and prompt regressions.',
+      tags: ['Python', 'Node.js', 'HTML/JS'],
+      githubUrl: 'https://github.com/therdiezapanta/agenttrace',
+      demoUrl: 'https://agenttrace.demo.dev',
+    },
+    {
+      id: 'chronicle-kv',
+      index: '03',
+      year: '2025',
+      title: 'ChronicleKV',
+      description:
+        'Concurrent log-structured key-value storage engine built in Java with write-ahead logging, compaction, and crash recovery.',
+      tags: ['Java', 'Systems', 'Git'],
+      githubUrl: 'https://github.com/therdiezapanta/chronicle-kv',
+      demoUrl: 'https://chronicle-kv.demo.dev',
+    },
+    {
+      id: 'pulseflow-gateway',
+      index: '04',
+      year: '2025',
+      title: 'PulseFlow Gateway',
+      description:
+        'Event-driven inference gateway in Node.js that streams batched AI completions with adaptive rate limiting and circuit breaking.',
+      tags: ['Node.js', 'Python', 'HTML/JS'],
+      githubUrl: 'https://github.com/therdiezapanta/pulseflow-gateway',
+      demoUrl: 'https://pulseflow.demo.dev',
+    },
+  ],
+
+  /**
+   * Edit, add, or remove achievements here.
+   * Each item supports: id, year, title, organization, summary, and an optional link.
+   */
+  achievements: [
+    {
+      id: 'ai-hackathon-finalist',
+      year: '2026',
+      title: 'AI Systems Hackathon — Top Finalist',
+      organization: 'National Collegiate Computing Challenge',
+      summary:
+        'Built a real-time local retrieval and reasoning prototype combining a Rust indexing core with a Python inference pipeline.',
+      link: '',
+    },
+    {
+      id: 'deans-lister',
+      year: '2025',
+      title: "Dean's List Honors in Computer Science",
+      organization: 'Department of Computer Science',
+      summary:
+        'Recognized for consistent academic excellence across algorithms, systems programming, and artificial intelligence coursework.',
+      link: '',
+    },
+    {
+      id: 'open-source-contributor',
+      year: '2025',
+      title: 'Open-Source Developer Tooling Contributor',
+      organization: 'GitHub Community',
+      summary:
+        'Contributed performance improvements, test coverage, and documentation to Python and Rust developer utilities.',
+      link: '',
+    },
+  ],
+
+  navigation: [
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Achievements', href: '#achievements' },
+    { label: 'Contact', href: '#contact' },
+  ],
+};
+
+export const { profile, avatar, about, projects, achievements, navigation } = portfolio;
