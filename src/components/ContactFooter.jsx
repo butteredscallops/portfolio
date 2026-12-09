@@ -51,7 +51,7 @@ export function ContactFooter({ copied, onCopyEmail }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
-              04 / Contact
+              05 / Contact
             </p>
             <h2
               id="contact-heading"

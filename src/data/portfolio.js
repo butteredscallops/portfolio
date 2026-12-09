@@ -162,12 +162,54 @@ export const portfolio = {
     },
   ],
 
+  /**
+   * "Beyond Code" — non-computer-science achievements, jobs, and life skills.
+   * Each item supports: id, period, title, organization, summary, skills (tags),
+   * optional image/imageAlt (place photos in public/beyond/), and optional link.
+   * Remove all items (beyondCode: []) to hide this section automatically.
+   */
+  beyondCode: {
+    heading: 'Beyond Code',
+    intro:
+      'Real-world work and experiences outside computer science that shaped how I solve problems, manage time, and work with people.',
+    items: [
+      {
+        id: 'maxim-rider',
+        period: '2024 — Present',
+        title: 'Delivery Rider',
+        organization: 'Maxim',
+        summary:
+          'Handle on-demand deliveries across the city with a strong record of on-time drop-offs, safe riding, and friendly service — balancing route planning, time pressure, and customer communication every day.',
+        skills: ['Time Management', 'Route Planning', 'Customer Service', 'Reliability', 'Road Safety'],
+        image: `${BASE}beyond/maxim-rider.jpg`,
+        imageAlt: 'Working as a Maxim delivery rider',
+        link: '',
+      },
+      {
+        id: 'example-leadership',
+        period: '2023',
+        title: 'Community Volunteer (Example — edit me)',
+        organization: 'Local Community Organization',
+        summary:
+          'Replace this with any non-tech achievement — volunteering, sports, music, part-time jobs, awards, or certifications.',
+        skills: ['Teamwork', 'Leadership', 'Communication'],
+        image: '',
+        imageAlt: '',
+        link: '',
+      },
+    ],
+  },
+
+  /**
+   * Set `mobile: false` to hide a link on small screens (keeps the navbar clean on phones).
+   */
   navigation: [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About', href: '#about', mobile: true },
+    { label: 'Projects', href: '#projects', mobile: true },
+    { label: 'Achievements', href: '#achievements', mobile: false },
+    { label: 'Beyond', href: '#beyond-code', mobile: false },
+    { label: 'Contact', href: '#contact', mobile: true },
   ],
 };
 
-export const { profile, avatar, about, projects, achievements, navigation } = portfolio;
+export const { profile, avatar, about, projects, achievements, beyondCode, navigation } = portfolio;

@@ -22,7 +22,9 @@ export function Navbar({ isDark, onToggleTheme }) {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-2 py-1.5 text-xs text-zinc-600 transition-colors duration-150 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 sm:px-3 sm:text-sm"
+                className={`rounded-md px-2 py-1.5 text-xs text-zinc-600 transition-colors duration-150 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 sm:px-3 sm:text-sm ${
+                  item.mobile === false ? 'hidden md:inline-block' : ''
+                }`}
               >
                 {item.label}
               </a>

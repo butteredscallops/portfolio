@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AchievementsSection } from './components/AchievementsSection';
+import { BeyondCodeSection } from './components/BeyondCodeSection';
 import { ContactFooter } from './components/ContactFooter';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -84,6 +85,7 @@ export default function App() {
         <AboutSection />
         <ProjectsSection />
         <AchievementsSection />
+        <BeyondCodeSection />
       </main>
 
       <ContactFooter copied={copied} onCopyEmail={handleCopyEmail} />
