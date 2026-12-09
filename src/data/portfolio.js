@@ -122,7 +122,9 @@ export const portfolio = {
 
   /**
    * Edit, add, or remove achievements here.
-   * Each item supports: id, year, title, organization, summary, and an optional link.
+   * Each item supports: id, year, title, organization, summary, optional image/imageAlt, and optional link.
+   * Place your photos inside public/achievements/ and reference them as `${BASE}achievements/your-photo.jpg`
+   * (or leave image: '' for a text-only entry).
    */
   achievements: [
     {
@@ -132,6 +134,8 @@ export const portfolio = {
       organization: 'National Collegiate Computing Challenge',
       summary:
         'Built a real-time local retrieval and reasoning prototype combining a Rust indexing core with a Python inference pipeline.',
+      image: `${BASE}achievements/hackathon.jpg`,
+      imageAlt: 'AI Systems Hackathon finalist photo',
       link: '',
     },
     {
@@ -141,6 +145,8 @@ export const portfolio = {
       organization: 'Department of Computer Science',
       summary:
         'Recognized for consistent academic excellence across algorithms, systems programming, and artificial intelligence coursework.',
+      image: `${BASE}achievements/deans-list.jpg`,
+      imageAlt: "Dean's List Honors recognition certificate",
       link: '',
     },
     {
@@ -150,6 +156,8 @@ export const portfolio = {
       organization: 'GitHub Community',
       summary:
         'Contributed performance improvements, test coverage, and documentation to Python and Rust developer utilities.',
+      image: `${BASE}achievements/open-source.jpg`,
+      imageAlt: 'Open-source developer tooling contributions',
       link: '',
     },
   ],
