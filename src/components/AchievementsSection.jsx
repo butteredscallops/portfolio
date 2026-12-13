@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Maximize2, X } from 'lucide-react';
-import { achievements } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 
 export function AchievementsSection() {
+  const achievements = portfolio.achievements;
   const [activePhoto, setActivePhoto] = useState(null);
 
   useEffect(() => {

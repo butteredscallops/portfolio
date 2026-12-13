@@ -1,7 +1,7 @@
 /**
  * Centralized portfolio configuration for Therdie Genesis Zapanta.
  * Edit personal details, bio, tech stack, social links, avatar paths,
- * projects, and achievements here without touching any component code.
+ * projects, achievements, and beyondCode here without touching any component code.
  *
  * Tip: Once deployed to GitHub Pages, editing this file (even directly on
  * github.com) and committing to `main` automatically rebuilds and updates your live site.
@@ -40,15 +40,15 @@ export const portfolio = {
   avatar: {
     alt: 'Portrait of Therdie Genesis Zapanta',
     images: {
-      center: `${BASE}avatar/center.jpg`,
-      up: `${BASE}avatar/up.jpg`,
-      down: `${BASE}avatar/down.jpg`,
-      left: `${BASE}avatar/left.jpg`,
-      right: `${BASE}avatar/right.jpg`,
-      'up-left': `${BASE}avatar/up-left.jpg`,
-      'up-right': `${BASE}avatar/up-right.jpg`,
-      'down-left': `${BASE}avatar/down-left.jpg`,
-      'down-right': `${BASE}avatar/down-right.jpg`,
+      center: `${BASE}avatar/center.jpeg`,
+      up: `${BASE}avatar/up.jpeg`,
+      down: `${BASE}avatar/down.jpeg`,
+      left: `${BASE}avatar/left.jpeg`,
+      right: `${BASE}avatar/right.jpeg`,
+      'up-left': `${BASE}avatar/up-left.jpeg`,
+      'up-right': `${BASE}avatar/up-right.jpeg`,
+      'down-left': `${BASE}avatar/down-left.jpeg`,
+      'down-right': `${BASE}avatar/down-right.jpeg`,
     },
   },
 
@@ -122,7 +122,9 @@ export const portfolio = {
 
   /**
    * Edit, add, or remove achievements here.
-   * Each item supports: id, year, title, organization, summary, and an optional link.
+   * Each item supports: id, year, title, organization, summary, optional image/imageAlt, and optional link.
+   * Place your photos inside public/achievements/ and reference them as `${BASE}achievements/your-photo.jpg`
+   * (or leave image: '' for a text-only entry).
    */
   achievements: [
     {
@@ -132,6 +134,8 @@ export const portfolio = {
       organization: 'National Collegiate Computing Challenge',
       summary:
         'Built a real-time local retrieval and reasoning prototype combining a Rust indexing core with a Python inference pipeline.',
+      image: `${BASE}achievements/hackathon.jpg`,
+      imageAlt: 'AI Systems Hackathon finalist photo',
       link: '',
     },
     {
@@ -141,6 +145,8 @@ export const portfolio = {
       organization: 'Department of Computer Science',
       summary:
         'Recognized for consistent academic excellence across algorithms, systems programming, and artificial intelligence coursework.',
+      image: `${BASE}achievements/deans-list.jpg`,
+      imageAlt: "Dean's List Honors recognition certificate",
       link: '',
     },
     {
@@ -150,16 +156,60 @@ export const portfolio = {
       organization: 'GitHub Community',
       summary:
         'Contributed performance improvements, test coverage, and documentation to Python and Rust developer utilities.',
+      image: `${BASE}achievements/open-source.jpg`,
+      imageAlt: 'Open-source developer tooling contributions',
       link: '',
     },
   ],
 
+  /**
+   * "Beyond Code" — non-computer-science achievements, jobs, and life skills.
+   * Each item supports: id, period, title, organization, summary, skills (tags),
+   * optional image/imageAlt (place photos in public/beyond/), and optional link.
+   * Remove all items (items: []) to hide this section automatically.
+   */
+  beyondCode: {
+    heading: 'Beyond Code',
+    intro:
+      'Real-world work and experiences outside computer science that shaped how I solve problems, manage time, and work with people.',
+    items: [
+      {
+        id: 'maxim-rider',
+        period: '2024 — Present',
+        title: 'Delivery Rider',
+        organization: 'Maxim',
+        summary:
+          'Handle on-demand deliveries across the city with a strong record of on-time drop-offs, safe riding, and friendly service — balancing route planning, time pressure, and customer communication every day.',
+        skills: ['Time Management', 'Route Planning', 'Customer Service', 'Reliability', 'Road Safety'],
+        image: `${BASE}beyond/maxim-rider.jpg`,
+        imageAlt: 'Working as a Maxim delivery rider',
+        link: '',
+      },
+      {
+        id: 'example-leadership',
+        period: '2023',
+        title: 'Community Volunteer (Example — edit me)',
+        organization: 'Local Community Organization',
+        summary:
+          'Replace this with any non-tech achievement — volunteering, sports, music, part-time jobs, awards, or certifications.',
+        skills: ['Teamwork', 'Leadership', 'Communication'],
+        image: '',
+        imageAlt: '',
+        link: '',
+      },
+    ],
+  },
+
+  /**
+   * Set `mobile: false` to hide a link on small screens (keeps the navbar clean on phones).
+   */
   navigation: [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About', href: '#about', mobile: true },
+    { label: 'Projects', href: '#projects', mobile: true },
+    { label: 'Achievements', href: '#achievements', mobile: false },
+    { label: 'Beyond', href: '#beyond-code', mobile: false },
+    { label: 'Contact', href: '#contact', mobile: true },
   ],
 };
 
-export const { profile, avatar, about, projects, achievements, navigation } = portfolio;
+export const { profile, avatar, about, projects, achievements, beyondCode, navigation } = portfolio;

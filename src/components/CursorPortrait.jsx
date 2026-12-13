@@ -45,25 +45,37 @@ export function CursorPortrait() {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [loadedMap, setLoadedMap] = useState({ center: false });
   const [preloaded, setPreloaded] = useState(false);
 
-  // Preload and decode all 9 directional images on mount for zero-flicker swaps
+  // Load center portrait first for fast LCP, then preload & decode the remaining 8 directions
   useEffect(() => {
     let active = true;
-    const loaders = AVATAR_DIRECTIONS.map((dir) => {
-      const img = new Image();
-      img.src = avatar.images[dir];
-      if (typeof img.decode === 'function') {
-        return img.decode().catch(() => {});
-      }
-      return new Promise((resolve) => {
-        img.onload = resolve;
-        img.onerror = resolve;
-      });
-    });
 
-    Promise.all(loaders).then(() => {
-      if (active) setPreloaded(true);
+    const loadSingle = (dir) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.src = avatar.images[dir];
+        const finish = () => {
+          if (active) {
+            setLoadedMap((prev) => (prev[dir] ? prev : { ...prev, [dir]: true }));
+          }
+          resolve();
+        };
+        if (typeof img.decode === 'function') {
+          img.decode().then(finish).catch(finish);
+        } else {
+          img.onload = finish;
+          img.onerror = finish;
+        }
+      });
+
+    loadSingle('center').then(() => {
+      if (!active) return;
+      const others = AVATAR_DIRECTIONS.filter((d) => d !== 'center');
+      Promise.all(others.map(loadSingle)).then(() => {
+        if (active) setPreloaded(true);
+      });
     });
 
     return () => {
@@ -190,6 +202,9 @@ export function CursorPortrait() {
         }
       : undefined;
 
+  // Fall back to center frame if the target directional frame is still downloading
+  const visibleDirection = loadedMap[direction] ? direction : 'center';
+
   return (
     <div className="flex flex-col items-center lg:items-end">
       <div
@@ -206,18 +221,26 @@ export function CursorPortrait() {
           isTouchDevice && !prefersReducedMotion ? 'animate-gentle-idle cursor-pointer' : 'cursor-default'
         }`}
       >
-        {/* All 9 preloaded frames stacked to guarantee instant, zero-flicker swaps */}
+        {/* All 9 frames stacked to guarantee instant, zero-flicker swaps once loaded */}
         {AVATAR_DIRECTIONS.map((dir) => {
-          const isActive = direction === dir;
+          const isCenter = dir === 'center';
+          const shouldMount = isCenter || loadedMap.center;
+          if (!shouldMount) return null;
+
+          const isActive = visibleDirection === dir;
           return (
             <img
               key={dir}
               src={avatar.images[dir]}
-              alt={dir === 'center' ? avatar.alt : ''}
-              aria-hidden={dir !== 'center'}
+              alt={isCenter ? avatar.alt : ''}
+              aria-hidden={!isCenter}
               draggable={false}
               loading="eager"
+              fetchPriority={isCenter ? 'high' : 'low'}
               decoding="async"
+              onLoad={() =>
+                setLoadedMap((prev) => (prev[dir] ? prev : { ...prev, [dir]: true }))
+              }
               className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-75 ${
                 isActive ? 'z-10 opacity-100' : 'z-0 opacity-0'
               }`}

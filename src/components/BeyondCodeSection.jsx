@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Maximize2, X } from 'lucide-react';
-import { beyondCode } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 
 export function BeyondCodeSection() {
+  const beyondCode = portfolio.beyondCode;
   const [activePhoto, setActivePhoto] = useState(null);
 
   useEffect(() => {

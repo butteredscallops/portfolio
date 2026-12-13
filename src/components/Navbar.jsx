@@ -10,7 +10,7 @@ export function Navbar({ isDark, onToggleTheme }) {
           className="group inline-flex items-center gap-2.5 text-sm font-medium tracking-tight text-zinc-900 dark:text-zinc-100"
           aria-label={`${profile.name} — Back to top`}
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-300 bg-white font-mono text-[11px] font-medium tracking-tighter text-zinc-900 transition-colors duration-150 group-hover:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-zinc-300">
+          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-zinc-300 bg-white px-1.5 font-mono text-[11px] font-medium tracking-tighter text-zinc-900 transition-colors duration-150 group-hover:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-zinc-300">
             {profile.initials}
           </span>
           <span className="hidden sm:inline">{profile.shortName}</span>
