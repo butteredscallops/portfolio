@@ -128,12 +128,12 @@ export const portfolio = {
    */
   achievements: [
     {
-      id: 'ai-hackathon-finalist',
-      year: '2026',
-      title: 'AI Systems Hackathon — Top Finalist',
-      organization: 'National Collegiate Computing Challenge',
+      id: 'Grade 12 second grading merit card awardee',
+      year: '2025',
+      title: 'achiever',
+      organization: 'STEM',
       summary:
-        'Built a real-time local retrieval and reasoning prototype combining a Rust indexing core with a Python inference pipeline.',
+        'It was my first time receiving this kind of award',
       image: `${BASE}achievements/hackathon.jpg`,
       imageAlt: 'AI Systems Hackathon finalist photo',
       link: '',
@@ -174,8 +174,8 @@ export const portfolio = {
       'Real-world work and experiences outside computer science that shaped how I solve problems, manage time, and work with people.',
     items: [
       {
-        id: 'maxim-rider',
-        period: '2024 — Present',
+        id: 'Part time maxim-rider',
+        period: '2025 — Present',
         title: 'Delivery Rider',
         organization: 'Maxim',
         summary:
