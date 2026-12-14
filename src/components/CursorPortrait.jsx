@@ -206,7 +206,7 @@ export function CursorPortrait() {
   const visibleDirection = loadedMap[direction] ? direction : 'center';
 
   return (
-    <div className="flex flex-col items-center lg:items-end">
+    <div className="flex flex-col items-center">
       <div
         ref={containerRef}
         role="button"
@@ -217,7 +217,7 @@ export function CursorPortrait() {
           isTouchDevice ? 'Tap to cycle gaze direction.' : 'Tracks cursor movement.'
         }`}
         style={tiltStyle}
-        className={`group relative aspect-square w-60 select-none overflow-hidden rounded-2xl border border-zinc-200 bg-[#ECEAE4] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.65)] sm:w-68 lg:w-72 ${
+        className={`group relative aspect-square w-56 select-none overflow-hidden rounded-2xl border border-zinc-200 bg-[#ECEAE4] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.65)] sm:w-64 lg:w-68 ${
           isTouchDevice && !prefersReducedMotion ? 'animate-gentle-idle cursor-pointer' : 'cursor-default'
         }`}
       >
@@ -256,7 +256,7 @@ export function CursorPortrait() {
       </div>
 
       {/* Minimalist monospace metadata caption */}
-      <div className="mt-3 flex w-60 items-center justify-between px-0.5 font-mono text-[11px] tracking-wider text-zinc-500 dark:text-zinc-400 sm:w-68 lg:w-72">
+      <div className="mt-3 flex w-56 items-center justify-between px-0.5 font-mono text-[11px] tracking-wider text-zinc-500 dark:text-zinc-400 sm:w-64 lg:w-68">
         <span className="inline-flex items-center gap-1.5">
           <span
             aria-hidden="true"
