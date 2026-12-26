@@ -45,14 +45,25 @@ export function ProjectsSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <article
               key={project.id}
-              className="group flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-6 transition-colors duration-150 hover:border-zinc-400 dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:hover:border-zinc-600 sm:p-7"
+              className={`group flex flex-col justify-between rounded-xl border bg-white p-6 transition-colors duration-150 dark:bg-zinc-900/50 sm:p-7 ${
+                project.featured
+                  ? 'border-zinc-300 hover:border-zinc-500 dark:border-zinc-700 dark:hover:border-zinc-500 md:col-span-2'
+                  : 'border-zinc-200/90 hover:border-zinc-400 dark:border-zinc-800/90 dark:hover:border-zinc-600'
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                  <span>{project.index}</span>
+                  <span className="inline-flex items-center gap-2">
+                    {String(i + 1).padStart(2, '0')}
+                    {project.featured && (
+                      <span className="rounded-full border border-zinc-900 px-2 py-0.5 text-[10px] uppercase tracking-wider text-zinc-900 dark:border-zinc-200 dark:text-zinc-100">
+                        Featured
+                      </span>
+                    )}
+                  </span>
                   <span>{project.year}</span>
                 </div>
 
@@ -60,9 +71,30 @@ export function ProjectsSection() {
                   {project.title}
                 </h3>
 
-                <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p
+                  className={`mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 ${
+                    project.featured ? 'max-w-3xl' : 'line-clamp-2'
+                  }`}
+                >
                   {project.description}
                 </p>
+
+                {project.highlights?.length > 0 && (
+                  <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                    {project.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex gap-2.5 text-[13px] leading-snug text-zinc-700 dark:text-zinc-300"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${project.title} technologies`}>
                   {project.tags.map((tag) => (
@@ -96,7 +128,7 @@ export function ProjectsSection() {
                     rel="noreferrer"
                     className="group/link inline-flex items-center gap-1 text-xs font-medium text-zinc-600 transition-colors duration-150 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
                   >
-                    Live Demo
+                    {project.demoLabel || 'Live Demo'}
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                       strokeWidth={1.75}

@@ -68,12 +68,36 @@ export const portfolio = {
       { name: 'Rust', role: 'Systems' },
       { name: 'Java', role: 'Backend' },
       { name: 'Node.js', role: 'Runtime / APIs' },
+      { name: 'TypeScript', role: 'Typed JS' },
       { name: 'Git', role: 'Version Control' },
       { name: 'HTML/JS', role: 'Web' },
     ],
   },
 
+  /**
+   * Projects. Optional fields: demoUrl + demoLabel (e.g. 'Live Demo', 'Video Walkthrough'),
+   * featured: true (spans the full grid width and shows highlights).
+   */
   projects: [
+    {
+      id: 'viral-poc',
+      index: '01',
+      year: '2026',
+      featured: true,
+      title: 'Viral Content Analysis Engine',
+      description:
+        'A TypeScript CLI that sends short-form videos to Google Gemini to explain why they went viral, which psychological triggers they use, and then writes original AI-video prompts for a new account.',
+      highlights: [
+        'Multimodal video + audio analysis via the Gemini File API',
+        'Zod-validated structured output with automatic retry',
+        'Exponential backoff and model fallback on 503/429 errors',
+        'Mocked end-to-end tests with no paid API calls',
+      ],
+      tags: ['TypeScript', 'Node.js', 'Gemini API', 'Zod'],
+      githubUrl: 'https://github.com/butteredscallops/viral-poc-VIBE2026',
+      demoUrl: 'https://www.loom.com/share/4288628647c74f2c9ca2786b43256101',
+      demoLabel: 'Video Walkthrough',
+    },
     {
       id: 'vectorforge',
       index: '01',
@@ -181,7 +205,7 @@ export const portfolio = {
         summary:
           'Handle on-demand deliveries across the city with a strong record of on-time drop-offs, safe riding, and friendly service — balancing route planning, time pressure, and customer communication every day.',
         skills: ['Time Management', 'Route Planning', 'Customer Service', 'Reliability', 'Road Safety'],
-        image: `${BASE}beyond/maxim-rider.jpg`,
+        image: `${BASE}beyond/maxim-rider.jpeg`,
         imageAlt: 'Working as a Maxim delivery rider',
         link: '',
       },
