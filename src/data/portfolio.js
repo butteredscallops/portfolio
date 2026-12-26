@@ -75,8 +75,10 @@ export const portfolio = {
   },
 
   /**
-   * Projects. Optional fields: demoUrl + demoLabel (e.g. 'Live Demo', 'Video Walkthrough'),
-   * featured: true (spans the full grid width and shows highlights).
+   * Projects. Optional fields:
+   * - demoUrl + demoLabel (e.g. 'Live Demo', 'Video Walkthrough')
+   * - featured: true (spans the full grid width and shows highlights)
+   * - image + imageAlt (single photo) OR images: [{ src, alt, caption }] (gallery in public/projects/)
    */
   projects: [
     {
@@ -87,6 +89,18 @@ export const portfolio = {
       title: 'Viral Content Analysis Engine',
       description:
         'A TypeScript CLI that sends short-form videos to Google Gemini to explain why they went viral, which psychological triggers they use, and then writes original AI-video prompts for a new account.',
+      images: [
+        {
+          src: `${BASE}projects/cli-demo-output.png`,
+          alt: 'Viral Content Analysis Engine CLI output and validated Zod JSON',
+          caption: 'CLI Breakdown & Zod JSON Output',
+        },
+        {
+          src: `${BASE}projects/architecture-pipeline.png`,
+          alt: 'Viral Content Analysis Engine multimodal architecture pipeline',
+          caption: 'System Architecture & Failover Pipeline',
+        },
+      ],
       highlights: [
         'Multimodal video + audio analysis via the Gemini File API',
         'Zod-validated structured output with automatic retry',
